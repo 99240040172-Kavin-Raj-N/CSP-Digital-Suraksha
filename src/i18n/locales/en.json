@@ -1,0 +1,139 @@
+{
+  "welcome": "Welcome back",
+  "signIn": "Sign in",
+  "createAccount": "Create your account",
+  "email": "Email address",
+  "password": "Password",
+  "showPassword": "Show my password",
+  "newHere": "New here? Create an account",
+  "alreadyAccount": "Already have an account? Sign in",
+  "home": {
+    "greeting": "Namaste, {{name}}.",
+    "allPassed": "You have passed every mission. Well done! Revisit any lesson whenever you like.",
+    "startFirst": "Start with the first mission. Each one takes about 5 minutes.",
+    "missionsPassed": "{{done}} of {{total}} missions passed. Keep going.",
+    "points": "{{points}} points",
+    "progressToNext": "Progress to next level",
+    "pointsToNext": "{{points}} more points to become {{level}}",
+    "topLevel": "You have reached the top level.",
+    "streak_one": "{{count}} day in a row",
+    "streak_other": "{{count}} days in a row",
+    "yourMissions": "Your missions",
+    "passed": "Passed",
+    "continue": "Continue",
+    "start": "Start",
+    "review": "review",
+    "lessonCount": "Lessons {{done}}/{{total}}",
+    "bestQuizScore": "Best quiz score {{score}}/{{total}}",
+    "yourBadges": "Your badges",
+    "earned": "Earned",
+    "helpTitle": "If you ever think you have been cheated",
+    "helpText": "Call your bank first, then call",
+    "helpMiddle": "(National Cyber Crime Helpline) and report at",
+    "helpEnd": "The sooner, the better.",
+    "dashboardLabel": "YOUR SAFETY DASHBOARD",
+    "continueLearning": "Continue learning",
+    "overallProgress": "Overall progress",
+    "missionsDone": "missions done",
+    "keepGoing": "Every lesson makes your digital life safer.",
+    "learningOverview": "Learning overview",
+    "completedMissions": "Missions completed",
+    "lessonsCompleted": "Lessons completed",
+    "pointsEarned": "Points earned",
+    "dayStreak": "Learning-day streak",
+    "yourCurrentLevel": "YOUR CURRENT LEVEL",
+    "learnAtYourPace": "YOUR LEARNING PATH",
+    "of": "of",
+    "inProgress": "In progress",
+    "upNext": "Up next",
+    "notStarted": "Not started",
+    "mission": "MISSION",
+    "smallWins": "RECOGNISING YOUR PROGRESS",
+    "importantToKnow": "SAVE THIS INFORMATION",
+    "reportCyberCrime": "Report cyber crime",
+    "footerText": "Small steps. Safer digital habits."
+  },
+  "levels": {
+    "Newcomer": "Newcomer",
+    "Explorer": "Explorer",
+    "Safe Surfer": "Safe Surfer",
+    "Protector": "Protector",
+    "Guardian": "Guardian",
+    "Suraksha Champion": "Suraksha Champion"
+  },
+  "missions": {
+    "phone": {
+      "title": "Know your phone",
+      "summary": "Apps, Wi-Fi, data and updates, explained simply."
+    },
+    "passwords": {
+      "title": "Strong passwords and locks",
+      "summary": "Keep your accounts and phone closed to strangers."
+    },
+    "upi": {
+      "title": "OTP and UPI safety",
+      "summary": "Protect your money when you pay or get paid."
+    },
+    "scams": {
+      "title": "Spot scam calls and messages",
+      "summary": "Learn the tricks so they stop working on you."
+    },
+    "whatsapp": {
+      "title": "WhatsApp and fake news",
+      "summary": "Think before you forward, and keep your account yours."
+    },
+    "web": {
+      "title": "Safe browsing and getting help",
+      "summary": "Know a fake website, and what to do if something goes wrong."
+    }
+  },
+  "badges": {
+    "first_step": {
+      "name": "First step",
+      "desc": "Finish your first lesson"
+    },
+    "mission_phone": {
+      "name": "Phone Pro",
+      "desc": "Pass the Know your phone mission"
+    },
+    "mission_passwords": {
+      "name": "Lock Master",
+      "desc": "Pass the Strong passwords and locks mission"
+    },
+    "mission_upi": {
+      "name": "Payment Guard",
+      "desc": "Pass the OTP and UPI safety mission"
+    },
+    "mission_scams": {
+      "name": "Scam Spotter",
+      "desc": "Pass the Spot scam calls and messages mission"
+    },
+    "mission_whatsapp": {
+      "name": "Truth Keeper",
+      "desc": "Pass the WhatsApp and fake news mission"
+    },
+    "mission_web": {
+      "name": "Web Wise",
+      "desc": "Pass the Safe browsing and getting help mission"
+    },
+    "streak_3": {
+      "name": "Three-day streak",
+      "desc": "Learn on 3 days in a row"
+    },
+    "champion": {
+      "name": "Suraksha Champion",
+      "desc": "Pass every mission"
+    }
+  },
+  "shell": {
+    "skip": "Skip to content",
+    "home": "Digital Suraksha home",
+    "language": "Language",
+    "textSize": "Text size",
+    "smaller": "Make text smaller",
+    "bigger": "Make text bigger",
+    "signOut": "Sign out",
+    "newBadge": "New badge",
+    "close": "Close"
+  }
+}
