@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext'
 import DailyChallenge from '../components/DailyChallenge'
 import { getLocalDateKey, practiceEventName, readPracticeData } from '../lib/practiceStorage'
+import { supabase } from '../lib/supabase'
 
 const ROUTINE_COPY = {
   en: {
@@ -39,6 +40,7 @@ const QUICK_COPY = {
     all: 'All', inProgress: 'In progress', notStarted: 'Not started', completedFilter: 'Completed', search: 'Search lessons',
     searchPlaceholder: 'Search topics such as UPI, passwords or phone…', noMatches: 'No lessons match your search. Try another word.',
     mission: 'MISSION', lessonsLabel: 'lessons', startMission: 'Start learning', continueMission: 'Continue', reviewMission: 'Review lessons',
+    postTestEyebrow: 'YOU HAVE COMPLETED THE LEARNING PATH', postTestTitle: 'Ready to check what you have learned?', postTestText: 'Take the final assessment to compare your knowledge with your starting point.', postTestButton: 'Take the post-test', postTestResult: 'View your post-test result', postTestScore: 'Your final score',
     badgesEyebrow: 'EVERY STEP COUNTS', badgesTitle: 'Your achievements', badgeCount: 'earned',
     emergencyEyebrow: 'KEEP THIS NUMBER CLOSE', emergencyTitle: 'Need to report financial cyber fraud?', emergencyText: 'Contact your bank immediately and call the national cyber fraud helpline. Acting quickly matters.', call1930: 'Call 1930', report: 'Report online',
     footer: 'Digital confidence for everyone. Pause · Verify · Protect.',
@@ -59,6 +61,7 @@ const QUICK_COPY = {
     all: 'அனைத்தும்', inProgress: 'நடைபெறுகிறது', notStarted: 'தொடங்கவில்லை', completedFilter: 'முடிந்தது', search: 'பாடங்களைத் தேடுங்கள்',
     searchPlaceholder: 'UPI, கடவுச்சொல் அல்லது கைபேசி போன்ற தலைப்புகளைத் தேடுங்கள்…', noMatches: 'தேடலுக்கு பொருந்தும் பாடங்கள் இல்லை. வேறு சொல்லை முயற்சிக்கவும்.',
     mission: 'பயிற்சி', lessonsLabel: 'பாடங்கள்', startMission: 'கற்றலைத் தொடங்குங்கள்', continueMission: 'தொடருங்கள்', reviewMission: 'மீண்டும் பாருங்கள்',
+    postTestEyebrow: 'கற்றல் பயணத்தை முடித்துவிட்டீர்கள்', postTestTitle: 'நீங்கள் கற்றுக்கொண்டதைச் சரிபார்க்கத் தயாரா?', postTestText: 'உங்கள் ஆரம்ப அறிவுடன் ஒப்பிட இறுதி மதிப்பீட்டை எழுதுங்கள்.', postTestButton: 'பிந்தைய தேர்வை எழுதுங்கள்', postTestResult: 'பிந்தைய தேர்வு முடிவைப் பாருங்கள்', postTestScore: 'உங்கள் இறுதி மதிப்பெண்',
     badgesEyebrow: 'ஒவ்வொரு படியும் முக்கியம்', badgesTitle: 'உங்கள் சாதனைகள்', badgeCount: 'பெறப்பட்டது',
     emergencyEyebrow: 'இந்த எண்ணை நினைவில் வைத்துக்கொள்ளுங்கள்', emergencyTitle: 'நிதி இணைய மோசடியைப் புகாரளிக்க வேண்டுமா?', emergencyText: 'உடனே உங்கள் வங்கியைத் தொடர்புகொண்டு தேசிய இணைய நிதி மோசடி உதவி எண்ணை அழைக்கவும். விரைவாகச் செயல்படுவது முக்கியம்.', call1930: '1930 அழைக்கவும்', report: 'ஆன்லைனில் புகாரளிக்கவும்',
     footer: 'அனைவருக்கும் டிஜிட்டல் நம்பிக்கை. நிதானியுங்கள் · சரிபாருங்கள் · பாதுகாப்பாக இருங்கள்.',
@@ -88,9 +91,29 @@ export default function Home() {
   const [practice, setPractice] = useState(() => readPracticeData(user?.id).scenarios)
   const [lessonChecks, setLessonChecks] = useState(() => readPracticeData(user?.id).lessonChecks)
   const [routine, setRoutine] = useState(() => readRoutine(user?.id, today))
+  const [postTestResult, setPostTestResult] = useState(undefined)
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('all')
   const searchRef = useRef(null)
+
+  useEffect(() => {
+    let live = true
+
+    async function loadPostTestResult() {
+      const { data, error } = await supabase
+        .from('assessment_results')
+        .select('score, total_questions')
+        .eq('user_id', user.id)
+        .eq('assessment_type', 'post')
+        .maybeSingle()
+
+      if (!live) return
+      setPostTestResult(error ? null : data)
+    }
+
+    loadPostTestResult()
+    return () => { live = false }
+  }, [user.id])
 
   useEffect(() => {
     const refresh = () => {
@@ -290,6 +313,22 @@ export default function Home() {
           </div>
         ) : <div className="mission-empty-v3">{c.noMatches}</div>}
       </section>
+
+      {done === MISSIONS.length && (
+        <section className="posttest-prompt" aria-labelledby="posttest-prompt-title">
+          <div className="posttest-prompt-copy">
+            <p className="eyebrow">{c.postTestEyebrow}</p>
+            <h2 id="posttest-prompt-title">{c.postTestTitle}</h2>
+            <p>{c.postTestText}</p>
+            {postTestResult && (
+              <span className="posttest-prompt-score">{c.postTestScore}: {postTestResult.score}/{postTestResult.total_questions || 10}</span>
+            )}
+          </div>
+          <Link className="btn posttest-prompt-button" to="/post-test">
+            {postTestResult ? c.postTestResult : c.postTestButton} <span>→</span>
+          </Link>
+        </section>
+      )}
 
       <section className="achievements-section-v3">
         <div className="section-heading-v3"><div><p className="eyebrow">{c.badgesEyebrow}</p><h2>{c.badgesTitle}</h2></div><span className="mission-total-pill">{badges.length}/{BADGES.length} {c.badgeCount}</span></div>
