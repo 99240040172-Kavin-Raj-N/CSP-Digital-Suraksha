@@ -62,10 +62,14 @@ const UI = {
 export default function PostTest() {
   const { user } = useAuth()
   const { i18n } = useTranslation()
-  const { missions } = useProgress()
+  const { missions, progressLoading } = useProgress()
   const language = i18n.language?.startsWith('ta') ? 'ta' : 'en'
   const ui = UI[language]
-  const allMissionsCompleted = MISSIONS.every((mission) => missions[mission.id]?.completed)
+  const allMissionsCompleted =
+  !progressLoading &&
+  MISSIONS.every(
+    (mission) => missions[mission.id]?.completed
+  )
 
   const [questionIndex, setQuestionIndex] = useState(0)
   const [answers, setAnswers] = useState({})
@@ -79,6 +83,8 @@ export default function PostTest() {
     let live = true
 
     async function loadAssessments() {
+      if (progressLoading) return
+
       if (!allMissionsCompleted) {
         setLoading(false)
         return
@@ -114,7 +120,7 @@ export default function PostTest() {
 
     loadAssessments()
     return () => { live = false }
-  }, [user.id, allMissionsCompleted])
+  }, [user.id, allMissionsCompleted, progressLoading])
 
   const question = PRETEST_QUESTIONS[questionIndex]
   const questionText = question?.[language] ?? question?.en
@@ -156,6 +162,10 @@ export default function PostTest() {
 
     setSavedResult(data)
   }
+  
+  if (progressLoading) {
+  return <p className="center-msg">Loading your progress...</p>
+}
 
   if (!allMissionsCompleted) {
     return <Navigate to="/" replace />

@@ -19,37 +19,81 @@ export function ProgressProvider({ children }) {
   const [badges, setBadges] = useState([])
   const [newBadge, setNewBadge] = useState(null)
   const [error, setError] = useState('')
+  const [progressLoading, setProgressLoading] = useState(true)
 
-  useEffect(() => {
-    let live = true
-    async function load() {
-      const [p, m, b] = await Promise.all([
-        supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
-        supabase.from('mission_progress').select('*').eq('user_id', user.id),
-        supabase.from('user_badges').select('badge_id').eq('user_id', user.id),
-      ])
+ useEffect(() => {
+  let live = true
+
+  async function load() {
+    const [p, m, b] = await Promise.all([
+      supabase.from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .maybeSingle(),
+
+      supabase.from('mission_progress')
+        .select('*')
+        .eq('user_id', user.id),
+
+      supabase.from('user_badges')
+        .select('badge_id')
+        .eq('user_id', user.id),
+    ])
+
+    if (!live) return
+
+    if (p.error || m.error || b.error) {
+      setError('We could not load your progress. Check your internet and refresh the page.')
+      setProgressLoading(false)
+      return
+    }
+
+    let prof = p.data
+
+    if (!prof) {
+      const ins = await supabase
+        .from('profiles')
+        .insert({
+          id: user.id,
+          display_name: user.user_metadata?.display_name || 'Friend'
+        })
+        .select()
+        .single()
+
       if (!live) return
-      if (p.error || m.error || b.error) {
+
+      if (ins.error || !ins.data) {
         setError('We could not load your progress. Check your internet and refresh the page.')
+        setProgressLoading(false)
         return
       }
-      let prof = p.data
-      if (!prof) {
-        const ins = await supabase.from('profiles')
-          .insert({ id: user.id, display_name: user.user_metadata?.display_name || 'Friend' })
-          .select().single()
-        prof = ins.data
-      }
-      profileRef.current = prof
-      setProfile(prof)
-      setMissions(Object.fromEntries(m.data.map((r) => [r.mission_id, r])))
-      const loadedBadges = b.data.map((r) => r.badge_id)
-      badgesRef.current = loadedBadges
-      setBadges(loadedBadges)
+
+      prof = ins.data
     }
-    load()
-    return () => { live = false }
-  }, [user.id])
+
+    profileRef.current = prof
+
+    setMissions(
+      Object.fromEntries(
+        m.data.map((r) => [r.mission_id, r])
+      )
+    )
+
+    const loadedBadges = b.data.map((r) => r.badge_id)
+
+    badgesRef.current = loadedBadges
+    setBadges(loadedBadges)
+
+    setProfile(prof)
+    setProgressLoading(false)
+  }
+
+  load()
+
+  return () => {
+    live = false
+  }
+}, [user.id])
 
   const grantBadge = useCallback(async (id, have) => {
     if (have.includes(id)) return have
@@ -135,7 +179,19 @@ export function ProgressProvider({ children }) {
   if (!profile) return <p className="center-msg">Loading your progress…</p>
 
   return (
-    <Ctx.Provider value={{ profile, missions, badges, newBadge, setNewBadge, error, setError, markLesson, finishQuiz, awardActivity }}>
+    <Ctx.Provider value={{
+  profile,
+  missions,
+  badges,
+  newBadge,
+  setNewBadge,
+  error,
+  setError,
+  progressLoading,
+  markLesson,
+  finishQuiz,
+  awardActivity
+}}>
       {children}
     </Ctx.Provider>
   )

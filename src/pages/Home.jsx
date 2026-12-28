@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useProgress } from '../context/ProgressContext'
 import { MISSIONS } from '../data/missions'
 import { BADGES, levelInfo } from '../data/gamify'
@@ -84,6 +84,7 @@ export default function Home() {
   const { user } = useAuth()
   const { profile, missions, badges } = useProgress()
   const location = useLocation()
+  const navigate = useNavigate()
   const language = i18n.resolvedLanguage?.startsWith('ta') ? 'ta' : 'en'
   const c = QUICK_COPY[language]
   const routineCopy = ROUTINE_COPY[language]
@@ -324,9 +325,13 @@ export default function Home() {
               <span className="posttest-prompt-score">{c.postTestScore}: {postTestResult.score}/{postTestResult.total_questions || 10}</span>
             )}
           </div>
-          <Link className="btn posttest-prompt-button" to="/post-test">
-            {postTestResult ? c.postTestResult : c.postTestButton} <span>→</span>
-          </Link>
+          <button
+  type="button"
+  className="btn posttest-prompt-button"
+  onClick={() => navigate('/post-test')}
+>
+  {postTestResult ? c.postTestResult : c.postTestButton} <span>→</span>
+</button>
         </section>
       )}
 
