@@ -22,6 +22,7 @@ import PreTest from './pages/PreTest'
 import ScamLab from './pages/ScamLab'
 import HelpCenter from './pages/HelpCenter'
 import MessageCheck from './pages/MessageCheck'
+import PostTest from './pages/PostTest'
 
 function RequireAuth() {
 
@@ -114,6 +115,10 @@ export default function App() {
             <Route element={<PreTestGate />}>
               <Route element={<ProtectedApp />}>
                 <Route path="/" element={<Home />} />
+
+                {/* Post-test assessment */}
+                <Route path="/post-test" element={<PostTest />} />
+
                 <Route path="/mission/:id" element={<Mission />} />
                 <Route path="/scam-lab" element={<ScamLab />} />
                 <Route path="/help" element={<HelpCenter />} />
